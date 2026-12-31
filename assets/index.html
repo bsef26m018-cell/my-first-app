@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SplotMate — Split Smart. Stay Friends.</title><meta name="theme-color" content="#0F9D82"><meta name="description" content="A simple, friendly way to split expenses and settle up with friends.">
+<style>
+:root{
+ --bg:#F4F7FB;--s:#FFFFFF;--c:#FFFFFF;--a:#0F9D82;--a-soft:#E2F5F0;
+ --t:#172438;--m:#65758B;--d:#D84C5B;--w:#A96C08;--l:#E4EAF1;
+ --shadow:0 8px 26px rgba(25,45,70,.055);color-scheme:light
+}
+[data-theme=dark]{
+ --bg:#0D1524;--s:#121E30;--c:#17263B;--a:#45D6B2;--a-soft:#173B3A;
+ --t:#F2F6FC;--m:#A2B0C3;--d:#FF7885;--w:#F4C56A;--l:#293A51;
+ --shadow:0 10px 30px rgba(0,0,0,.16);color-scheme:dark
+}
+[data-accent=ocean]{--a:#397DE8;--a-soft:#E8F0FF}
+[data-theme=dark][data-accent=ocean]{--a:#79A9FF;--a-soft:#1D3152}
+[data-accent=violet]{--a:#8064D8;--a-soft:#F0EBFF}
+[data-theme=dark][data-accent=violet]{--a:#B09AFF;--a-soft:#332A52}
+[data-accent=coral]{--a:#D66B54;--a-soft:#FFF0EB}
+[data-theme=dark][data-accent=coral]{--a:#FF9B83;--a-soft:#4A2D2B}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;min-height:100vh;transition:background .2s,color .2s}
+nav{background:var(--s);border-right:1px solid var(--l);width:232px;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:5px;flex:none;box-shadow:4px 0 18px rgba(25,45,70,.025)}
+nav a,nav button{display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;color:var(--m);text-decoration:none;background:transparent;border:0;justify-content:flex-start;min-height:44px;font-weight:550}
+nav a:hover{background:var(--bg);color:var(--t)}
+nav a.on{background:var(--a-soft);color:var(--a);font-weight:700}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.mini nav{width:72px}.mini nav span{display:none}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.6px;padding:5px 13px 20px;color:var(--t)}
+.brand:before{content:"S";display:inline-grid;place-items:center;width:32px;height:32px;margin-right:9px;border-radius:11px;background:var(--a);color:white;font-size:18px;vertical-align:middle}
+main{flex:1;min-width:0;padding:30px;max-width:1280px;margin:0 auto}
+h1{font-size:clamp(22px,3vw,28px);line-height:1.25;letter-spacing:-.6px;font-weight:760}
+h2{font-size:16px;margin-bottom:12px;letter-spacing:-.15px}
+small,.m{color:var(--m)}
+.head,.row,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head{justify-content:space-between;margin-bottom:22px}
+.head h1 small{display:block;font-size:13px;font-weight:450;letter-spacing:0;margin-top:5px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));margin-bottom:16px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+.card{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:19px;min-width:0;box-shadow:var(--shadow);transition:border-color .18s,transform .18s}
+a.card:hover{border-color:var(--a);transform:translateY(-2px)}
+.num{font-size:clamp(22px,3vw,27px);font-weight:760;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:5px 0}
+.pos{color:var(--a)}.neg{color:var(--d)}
+.row{justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--l)}
+.row:last-child{border:0}.row>div:first-child{flex:1;min-width:120px}
+button,.btn,input,select,textarea{font:inherit;color:var(--t);border-radius:11px;border:1px solid var(--l);background:var(--s);padding:9px 12px;min-height:42px}
+button,.btn{cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+button:hover,.btn:hover{border-color:var(--a)}
+button:active,.btn:active{transform:translateY(1px)}
+.p{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.p:hover{filter:brightness(.96)}
+input,select,textarea{max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--m);opacity:.8}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 35%,transparent);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--m);margin-bottom:12px;font-weight:550}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px}
+input[type=checkbox]{min-height:0;width:auto;accent-color:var(--a)}
+dialog{margin:auto;width:min(540px,94vw);max-height:90vh;overflow:auto;background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003}
+dialog::backdrop{background:#07111f99;backdrop-filter:blur(3px)}
+.part{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;margin-bottom:8px}
+.chart{display:flex;align-items:flex-end;gap:9px;height:170px;padding-top:10px}
+.chart>div{flex:1;text-align:center;font-size:11px;color:var(--m);min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.chart i{display:block;background:linear-gradient(180deg,var(--a),color-mix(in srgb,var(--a) 72%,#fff));border-radius:7px 7px 2px 2px;min-height:3px}
+.track{height:8px;background:var(--l);border-radius:8px;width:100%;overflow:hidden}
+.track i{display:block;height:8px;background:var(--a);border-radius:8px}
+.donut{width:150px;height:150px;border-radius:50%;margin:0 auto 12px;-webkit-mask:radial-gradient(#0000 52%,#000 53%);mask:radial-gradient(#0000 52%,#000 53%);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#toast{position:fixed;right:18px;bottom:84px;z-index:9;display:grid;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+#toast div{background:var(--t);color:var(--bg);padding:11px 16px;border-radius:12px;box-shadow:0 8px 25px #0002}
+.bar{gap:8px}
+.bar>*{max-width:100%}
+@media(max-width:1024px) and (min-width:701px){nav{width:76px}nav span{display:none}main{padding:24px}}
+@media(max-width:700px){
+ body{display:block}
+ nav,.mini nav{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;z-index:5;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--l);border-right:0;box-shadow:0 -5px 22px rgba(20,35,55,.08);gap:2px}
+ nav a{flex-direction:column;gap:2px;font-size:10px;flex:1 0 64px;justify-content:center;padding:6px 4px;min-height:54px}
+ .mini nav span,nav span{display:block}
+ .brand,nav button{display:none!important}
+ main{padding:20px 14px calc(104px + env(safe-area-inset-bottom))}
+ .head{align-items:flex-start}
+ .head .bar{justify-content:flex-end}
+ .grid{gap:11px}
+ .card{padding:15px;border-radius:15px}
+ input,select,textarea{font-size:16px}
+ .row{gap:7px}
+ .row>div:first-child{min-width:100px}
+ dialog{padding:18px}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.num{font-size:20px}.card{padding:13px}.head h1{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{:root,[data-theme]{--bg:#fff;--c:#fff;--t:#000;--m:#444;--l:#ccc;--a:#08775a}nav,button,select,input,#toast{display:none!important}.card{break-inside:avoid;box-shadow:none}.chart i,.track i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<nav aria-label="Main"></nav><main></main><dialog id="m"></dialog><div id="toast" role="status"></div>
+<script>
+(()=>{
+const KEY='splotmate.v1',$=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),ago=n=>iso(new Date(Date.now()-n*864e5));
+const CATS=['Food','Transport','Shopping','Accommodation','Rent','Groceries','Health','Entertainment','Utilities','Travel','Other'],TYPES=['Trip','Home','Family','Friends','Couple','Office','Other'],CUR=['PKR','USD','EUR','GBP','INR','AED','SAR'],METHODS={equal:'Equal',shares:'Unequal amounts',percent:'Percentage',exact:'Exact amounts'},PAY=['Cash','Bank Transfer','Easypaisa','JazzCash','Other'];
+let S,route={},blocked=false;
+
+/* calculation engine: integer minor units */
+const minor=v=>Math.round(Number(v)*100);
+function allocate(total,weights){const sum=weights.reduce((a,b)=>a+b,0),raw=weights.map(w=>total*w/sum),out=raw.map(Math.floor);let left=total-out.reduce((a,b)=>a+b,0);raw.map((r,i)=>[r-out[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{if(left>0&&weights[i]){out[i]++;left--}});return out}
+function split(total,method,ids,vals){
+ if(!(total>0))throw'Enter an amount above zero.';if(!ids.length)throw'Select at least one participant.';
+ let w=ids.map(()=>1);
+ if(method!=='equal'){w=ids.map(i=>Number(vals[i]||0));if(w.some(x=>!(x>=0)))throw'Shares cannot be negative.';
+  if(method==='exact'||method==='shares'){w=w.map(minor);const sum=w.reduce((a,b)=>a+b,0);if(sum!==total)throw`Shares add to ${money(sum)}, but the expense is ${money(total)}.`}
+  else if(method==='percent'){const p=w.reduce((a,b)=>a+b,0);if(Math.abs(p-100)>.001)throw`Percentages add to ${+p.toFixed(2)}%. They must total 100%.`}
+  }
+ const out=method==='exact'||method==='shares'?w:allocate(total,w);return Object.fromEntries(ids.map((id,i)=>[id,out[i]]))}
+function debts(){const n={};const add=(g,d,c,a)=>{if(d===c)return;const[x,y]=[d,c].sort(),k=g+'|'+x+'|'+y;n[k]=(n[k]||0)+(d===x?a:-a)};
+ S.expenses.forEach(e=>Object.entries(e.shares).forEach(([p,a])=>add(e.g,p,e.by,a)));S.settlements.forEach(s=>add(s.g,s.from,s.to,-s.a));
+ return Object.entries(n).filter(([,a])=>a).map(([k,a])=>{const[g,x,y]=k.split('|');return a>0?{g,from:x,to:y,a}:{g,from:y,to:x,a:-a}})}
+const totals=(list=debts())=>{const owe=sum(list.filter(d=>d.from==='u')),get=sum(list.filter(d=>d.to==='u'));return{owe,get,net:get-owe}};
+const sum=l=>l.reduce((t,x)=>t+x.a,0);
+
+/* formatting */
+const money=a=>new Intl.NumberFormat(S.settings.numfmt,{style:'currency',currency:S.settings.currency}).format(a/100);
+const date=d=>{const[y,m,x]=d.slice(0,10).split('-');return S.settings.datefmt==='iso'?`${y}-${m}-${x}`:S.settings.datefmt==='mdy'?`${m}/${x}/${y}`:`${x}/${m}/${y}`};
+const name=id=>id==='u'?S.user.name:S.friends.find(f=>f.id===id)?.name||'Unknown';
+const group=id=>S.groups.find(g=>g.id===id),gname=id=>group(id)?.name||'No group';
+
+/* state and storage */
+function demo(){
+ const s={version:1,user:{name:'Ali',email:''},friends:['Ahmed','Usman','Hamza','Bilal','Hassan'].map((n,i)=>({id:'f'+i,name:n,nick:'',email:'',phone:''})),groups:[],expenses:[],settlements:[],activity:[],settings:{theme:'system',accent:'emerald',currency:'PKR',numfmt:'en-PK',datefmt:'dmy',method:'equal'}};
+ [['g1','Murree Trip','Trip',['u','f0','f1','f2']],['g2','Hostel Expenses','Home',['u','f0','f3']],['g3','Weekend Friends','Friends',['u','f2','f4','f1']],['g4','Family Budget','Family',['u','f4']]].forEach(([id,n,type,members])=>s.groups.push({id,name:n,type,desc:'',members}));
+ [['g1','Hotel',12000,'Accommodation','u',20],['g1','Food',3600,'Food','f0',19],['g1','Transport',4000,'Transport','f1',18],['g2','Electricity',2400,'Utilities','f3',12],['g2','Groceries',3000,'Food','u',7],['g3','Restaurant',4500,'Food','f2',4],['g3','Movie',2000,'Entertainment','u',2]].forEach(([g,t,a,cat,by,d])=>{const ids=s.groups.find(x=>x.id===g).members;s.expenses.push({id:uid(),g,t,a:a*100,cat,by,date:ago(d),note:'',method:'equal',raw:{},shares:split(a*100,'equal',ids,{})});s.activity.push({id:uid(),type:'expense',text:'Expense created: '+t,p:by,g,a:a*100,at:ago(d)+'T12:00'})});
+ s.settlements.push({id:uid(),g:'g1',from:'f2',to:'u',a:150000,date:ago(3),method:'Easypaisa',note:'Part payment'});
+ s.activity.push({id:uid(),type:'settlement',text:'Payment recorded',p:'f2',g:'g1',a:150000,at:ago(3)+'T12:00'});return s}
+function valid(s){try{const ok=i=>/^[a-z0-9]+$/i.test(i),int=a=>Number.isSafeInteger(a)&&a>=0;
+ const people=new Set(['u',...s.friends.map(f=>f.id)]),gs=new Set(s.groups.map(g=>g.id)),day=d=>/^\d{4}-\d\d-\d\d$/.test(d);
+ return s.version===1&&typeof s.user.name==='string'&&['light','dark','system'].includes(s.settings.theme)&&['emerald','ocean','violet','coral'].includes(s.settings.accent||'emerald')&&CUR.includes(s.settings.currency)&&['en-PK','en-US','de-DE','en-IN'].includes(s.settings.numfmt)&&[...people,...gs].every(ok)&&s.friends.every(f=>typeof f.name==='string')&&s.groups.every(g=>typeof g.name==='string'&&g.members.every(m=>people.has(m)))&&s.expenses.every(e=>ok(e.id)&&gs.has(e.g)&&people.has(e.by)&&day(e.date)&&e.a>0&&int(e.a)&&CATS.includes(e.cat)&&e.method in METHODS&&typeof e.raw==='object'&&Object.entries(e.shares).every(([p,a])=>people.has(p)&&int(a))&&Object.values(e.shares).reduce((a,b)=>a+b,0)===e.a)&&s.settlements.every(x=>ok(x.id)&&gs.has(x.g)&&people.has(x.from)&&people.has(x.to)&&int(x.a)&&day(x.date))&&s.activity.every(a=>typeof a.text==='string'&&typeof a.at==='string')}catch{return false}}
+function load(){let raw=null;try{raw=localStorage.getItem(KEY)}catch{blocked=true}
+ if(raw){try{const s=JSON.parse(raw);if(valid(s))return s}catch{}
+  try{localStorage.setItem(KEY+'.corrupt',raw);setTimeout(()=>toast('Saved data was unreadable. A copy was kept and demo data loaded.'))}catch{blocked=true}}
+ return demo()}
+function save(){try{if(blocked)throw 0;localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('This browser is not saving data. Export a backup.')}}
+const log=(type,text,p,g,a)=>S.activity.push({id:uid(),type,text,p,g,a,at:iso()+'T'+new Date().toTimeString().slice(0,5)});
+function commit(msg){save();$('#m').close();render();toast(msg)}
+function toast(t){const d=document.createElement('div');d.textContent=t;$('#toast').append(d);setTimeout(()=>d.remove(),3500)}
+
+/* UI helpers */
+const btn=(act,label,id='',cls='')=>`<button type="button" class="${cls}" data-act="${act}" data-id="${id}">${label}</button>`;
+const card=(title,body)=>`<section class="card"><h2>${title}</h2>${body}</section>`;
+const row=(a,b,sub='')=>`<div class="row"><div>${a}<br><small>${sub}</small></div>${b}</div>`;
+const list=(a,empty)=>a.join('')||`<p class="m">${empty}</p>`;
+const head=(t,extra='')=>`<div class="head"><h1>${t}</h1><div class="bar">${extra}${btn('theme','<span title="Switch light and dark theme" aria-label="Switch theme">◐ Theme</span>')}</div></div>`;
+const stat=(l,v,c,cls='')=>`<div class="card"><small>${l}</small><div class="num ${cls}">${v}</div><small>${c}</small></div>`;
+const opts=(a,sel)=>a.map(x=>{const[v,l]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`}).join('');
+const field=(l,n,v='',type='text',req='')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(v)}" ${req} ${type==='number'?'min="0" step="0.01"':'maxlength="80"'}></label>`;
+const select=(l,n,a,v)=>`<label>${l}<select name="${n}">${opts(a,v)}</select></label>`;
+const people=ids=>ids.map(i=>[i,name(i)]);
+
+/* views */
+const expRow=e=>row(esc(e.t),`<b>${money(e.a)}</b>${btn('view','View',e.id)}${btn('expense','Edit',e.id)}${btn('delExpense','Delete',e.id)}`,esc(`${name(e.by)} paid, ${gname(e.g)}, ${e.cat}, ${date(e.date)}`));
+const debtRow=d=>row(esc(`${name(d.from)} owes ${name(d.to)}`),`<b class="${d.to==='u'?'pos':d.from==='u'?'neg':''}">${money(d.a)}</b>${btn('settle','Settle',[d.g,d.from,d.to].join('|'))}`,esc(gname(d.g)));
+const payRow=s=>row(esc(`${name(s.from)} paid ${name(s.to)}`),`<b>${money(s.a)}</b>${btn('editPay','Edit',s.id)}${btn('delPay','Delete',s.id)}`,esc(`${gname(s.g)}, ${s.method}, ${date(s.date)} ${s.note}`));
+const actRow=a=>row(esc(a.text),a.a?`<b>${money(a.a)}</b>`:'',esc(`${a.p?name(a.p)+', ':''}${a.g?gname(a.g)+', ':''}${date(a.at)} ${a.at.slice(11,16)}`));
+const newest=a=>[...a].sort((x,y)=>(y.date||y.at).localeCompare(x.date||x.at));
+function groupCard(g){const t=totals(debts().filter(d=>d.g===g.id));return`<a class="card" href="#groups/${g.id}" style="color:inherit;text-decoration:none"><h2>${esc(g.name)}</h2><small>${esc(g.type)}, ${g.members.length} members</small><div class="num">${money(sum(S.expenses.filter(e=>e.g===g.id)))}</div><span class="${t.net<0?'neg':'pos'}">Your balance ${money(t.net)}</span></a>`}
+const group_by=(l,key)=>{const o={};l.forEach(e=>o[key(e)]=(o[key(e)]||0)+e.a);return Object.entries(o)};
+function bars(data){const max=Math.max(1,...data.map(d=>d[1]));return data.length?`<div class="chart">${data.map(([l,v])=>`<div title="${l}: ${money(v)}"><i style="height:${v/max*85}%"></i>${l}</div>`).join('')}</div>`:'<p class="m">No spending in this period.</p>'}
+const hbars=data=>{const max=Math.max(1,...data.map(d=>d[1]));return list(data.sort((a,b)=>b[1]-a[1]).map(([l,v])=>`<div class="row"><div>${esc(l)}</div><b>${money(v)}</b><div class="track"><i style="width:${v/max*100}%"></i></div></div>`),'No spending in this period.')};
+const months=l=>group_by(l,e=>e.date.slice(0,7)).sort().slice(-12);
+function line(data){if(!data.length)return'<p class="m">No spending in this period.</p>';const max=Math.max(...data.map(d=>d[1])),x=i=>data.length>1?10+i*380/(data.length-1):200;return`<svg viewBox="0 0 400 140" width="100%" role="img" aria-label="Spending trend"><polyline fill="none" stroke="var(--a)" stroke-width="2.5" points="${data.map((d,i)=>x(i)+','+(130-d[1]/max*120)).join(' ')}"/>${data.map((d,i)=>`<circle cx="${x(i)}" cy="${130-d[1]/max*120}" r="4" fill="var(--a)"><title>${date(d[0])}: ${money(d[1])}</title></circle>`).join('')}</svg>`}
+function donut(data){const t=data.reduce((a,d)=>a+d[1],0);if(!t)return'<p class="m">No spending in this period.</p>';const col=['#20C997','#36B6A5','#FBBF24','#F87171','#60A5FA','#A78BFA','#F472B6','#94A3B8'];let at=0;const stops=data.map((d,i)=>`${col[i]} ${at/t*100}% ${(at+=d[1])/t*100}%`);return`<div class="donut" style="background:conic-gradient(${stops})"></div>`+data.map((d,i)=>row(`<span style="color:${col[i]}">●</span> ${d[0]}`,`${money(d[1])} (${Math.round(d[1]/t*100)}%)`)).join('')}
+function range(r){const n=new Date(),y=n.getFullYear(),m=n.getMonth();return{week:[iso(new Date(Date.now()-((n.getDay()+6)%7)*864e5)),iso()],all:['','9999'],'7':[ago(6),iso()],'30':[ago(29),iso()],month:[iso(new Date(y,m,1)),iso(new Date(y,m+1,0))],last:[iso(new Date(y,m-1,1)),iso(new Date(y,m,0))],year:[y+'-01-01',y+'-12-31'],custom:[route.from||'',route.to||'9999']}[r||'all']}
+const inRange=()=>{const[a,b]=range(route.range);return S.expenses.filter(e=>e.date>=a&&e.date<=b)};
+const rangeBar=()=>`<select data-f="range" aria-label="Date range">${opts([['all','All time'],['week','This week'],['7','Last 7 days'],['30','Last 30 days'],['month','This month'],['last','Last month'],['year','This year'],['custom','Custom range']],route.range||'all')}</select>${route.range==='custom'?['from','to'].map(k=>`<input type="date" data-f="${k}" aria-label="${k}" value="${route[k]||''}">`).join(''):''}`;
+
+const V={
+dashboard(){const t=totals(),mo=iso().slice(0,7);
+ return head(`Hey ${esc(S.user.name)}! Let's keep money simple.<br><small>${new Date().toDateString()}</small>`,`<a class="btn" href="#settings" aria-label="Profile">${esc(S.user.name.slice(0,2).toUpperCase())}</a>`)+
+ `<div class="grid">${stat('You owe',money(t.owe),'Your wallet needs a little attention','neg')}${stat('You are owed',money(t.get),'Looks like someone owes you lunch','pos')}${stat('Total spending',money(sum(S.expenses)),'Every rupee has a story')}${stat('Active groups',S.groups.length,'Split the bill, not the friendship')}</div>
+ <div class="grid two">${card('This month spending',bars(group_by(S.expenses.filter(e=>e.date.startsWith(mo)),e=>e.date.slice(8)).sort()))}${card('Recent activity',list(newest(S.activity).slice(0,5).map(actRow),'No activity yet.'))}</div>`},
+groups(){const g=group(route.id);if(!g)return head('Groups',btn('group','Create group','','p'))+`<div class="grid">${list(S.groups.map(groupCard),'No groups yet. Create one to add expenses.')}</div>`;
+ const ex=S.expenses.filter(e=>e.g===g.id),d=debts().filter(x=>x.g===g.id);
+ return head(esc(g.name),btn('expense','Add expense','new|'+g.id,'p')+btn('group','Edit and members',g.id)+btn('delGroup','Delete',g.id))+`<p class="m">${esc(g.desc)}</p><div class="grid">${stat('Total spending',money(sum(ex)),ex.length+' expenses')}</div>
+ <div class="grid two">${card('Members and balances',g.members.map(m=>{const n=sum(d.filter(x=>x.to===m))-sum(d.filter(x=>x.from===m));return row(esc(name(m)),`<b class="${n<0?'neg':'pos'}">${money(n)}</b>`)}).join(''))}${card('Who pays whom',list(d.map(debtRow),'Settled up.'))}${card('Expenses',list(newest(ex).map(expRow),'No expenses yet.'))}${card('Activity',list(newest(S.activity.filter(a=>a.g===g.id)).map(actRow),'No activity yet.'))}</div>`},
+friends(){const q=(route.q||'').toLowerCase(),d=debts();return head('Friends',`<input data-f="q" placeholder="Search friends" aria-label="Search friends" value="${esc(route.q)}"><select data-f="bal" aria-label="Balance filter">${opts([['','Everyone'],['owe','You owe'],['get','Owes you']],route.bal||'')}</select>`+btn('friend','Add friend','','p'))+card('Your friends',list(S.friends.filter(f=>(f.name+f.nick).toLowerCase().includes(q)).filter(f=>!route.bal||d.some(x=>route.bal==='owe'?x.from==='u'&&x.to===f.id:x.to==='u'&&x.from===f.id)).map(f=>{const mine=d.filter(x=>x.from===f.id&&x.to==='u'),theirs=d.filter(x=>x.to===f.id&&x.from==='u');return row(esc(f.name),btn('person','Details',f.id)+btn('friend','Edit',f.id)+btn('delFriend','Delete',f.id),`Owes you ${money(sum(mine))}, you owe ${money(sum(theirs))}`)}),'No friends match.'))},
+expenses(){const q=(route.q||'').toLowerCase();let l=inRange().filter(e=>e.t.toLowerCase().includes(q)&&(!route.cat||e.cat===route.cat)&&(!route.g||e.g===route.g));l=route.sort==='amount'?l.sort((a,b)=>b.a-a.a):newest(l);
+ return head('Expenses',btn('expense','Add expense','','p'))+`<div class="bar" style="margin-bottom:12px"><input data-f="q" placeholder="Search expenses" aria-label="Search expenses" value="${esc(route.q)}"><select data-f="cat" aria-label="Category">${opts([['','All categories'],...CATS],route.cat||'')}</select><select data-f="g" aria-label="Group">${opts([['','All groups'],...S.groups.map(g=>[g.id,g.name])],route.g||'')}</select>${rangeBar()}<select data-f="sort" aria-label="Sort">${opts([['new','Newest'],['amount','Highest amount']],route.sort)}</select></div>`+card(l.length+' expenses',list(l.map(expRow),'No expenses here. Enjoy the peace!'))},
+settle(){const d=debts(),t=totals(d);return head('Settle up',btn('settle','Record payment','','p'))+`<div class="grid">${stat('You owe',money(t.owe),'','neg')}${stat('Owed to you',money(t.get),'','pos')}${stat('Net balance',money(t.net),'')}</div><div class="grid two">${card('Open debts',list(d.map(debtRow),'All settled. Friendship restored!'))}${card('Payment history',list(newest(S.settlements).map(payRow),'No payments recorded.'))}</div>`},
+activity(){return head('Activity',`<select data-f="type" aria-label="Activity type">${opts([['','All activity'],['expense','Expenses'],['settlement','Settlements'],['group','Groups'],['friend','Friends']],route.type||'')}</select>`)+card('Timeline',list(newest(S.activity).filter(a=>!route.type||a.type===route.type).map(actRow),'Nothing here yet.'))},
+analytics(){const l=inRange(),total=sum(l),share={};l.forEach(e=>Object.entries(e.shares).forEach(([p,a])=>share[name(p)]=(share[name(p)]||0)+a));const week=iso(new Date(Date.now()-((new Date().getDay()+6)%7)*864e5)),t=totals();
+ return head('Analytics',rangeBar()+btn('csv','Export CSV')+(APP?'':btn('print','Print or save PDF')))+`<div class="grid">${stat('Total expenses',money(total),l.length+' expenses')}${stat('Average expense',money(l.length?Math.round(total/l.length):0),'In selected period')}${stat('This week',money(sum(S.expenses.filter(e=>e.date>=week&&e.date<=iso()))),'Since Monday')}${stat('Outstanding',money(sum(debts())),`You owe ${money(t.owe)}`)}${stat('Your share',money(share[S.user.name]||0),'Personal spending')}${stat('You paid',money(sum(l.filter(e=>e.by==='u'))),'In selected period')}${stat('You received',money(sum(S.settlements.filter(x=>x.to==='u'&&x.date>=range(route.range)[0]&&x.date<=range(route.range)[1]))),'Payments to you')}</div><div class="grid two">${card('Monthly spending',bars(months(l)))}${card('By category',donut(group_by(l,e=>e.cat)))}${card('By group',hbars(group_by(l,e=>gname(e.g))))}${card('Spending trend',line(group_by(l,e=>e.date).sort()))}${card('Individual shares',hbars(Object.entries(share)))}</div>`},
+settings(){const s=S.settings;return head('Settings')+`<div class="grid two">${card('Profile and preferences',`<form data-form="settings">${field('Your name','name',S.user.name,'text','required')}${field('Email','email',S.user.email,'email')}<p class="m">Avatar initials: ${esc(S.user.name.slice(0,2).toUpperCase())}</p>${select('Theme','theme',[['system','Use device setting'],['light','Light theme'],['dark','Dark theme']],s.theme)}${select('Accent colour','accent',[['emerald','Fresh emerald'],['ocean','Calm ocean'],['violet','Soft violet'],['coral','Warm coral']],s.accent||'emerald')}${select('Currency (display only, no conversion)','currency',CUR,s.currency)}${select('Number format','numfmt',[['en-PK','Pakistan'],['en-US','1,234.56'],['de-DE','1.234,56'],['en-IN','Indian']],s.numfmt)}${select('Date format','datefmt',[['dmy','DD/MM/YYYY'],['mdy','MM/DD/YYYY'],['iso','YYYY-MM-DD']],s.datefmt)}${select('Default split method','method',Object.entries(METHODS),s.method)}<button class="p">Save settings</button></form>`)}${card('Your data',`<div class="bar">${btn('backup','Export backup')}${APP?'':'<label class="btn">Import backup<input type="file" id="imp" accept=".json"></label>'}${btn('paste','Paste backup')}${btn('demo','Reset demo data')}${btn('clear','Clear all data','','neg')}</div>`)}${card('About','<p>SplotMate 1.0.0. Split shared costs and track who owes whom.</p><p class="m">Your data stays on this device. Nothing is sent anywhere.</p>')}</div>`}};
+
+/* rendering */
+const ICON={dashboard:'M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z',groups:'M3 20v-2a6 6 0 0 1 12 0v2M9 4a4 4 0 1 0 .1 0M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5',friends:'M5 21v-2a7 7 0 0 1 14 0v2M12 3a4 4 0 1 0 .1 0',expenses:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',settle:'M4 8h14l-4-4M20 16H6l4 4',activity:'M3 12h4l3-8 4 16 3-8h4',analytics:'M4 20V10M12 20V4M20 20v-7',settings:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6'};
+const LABEL={settle:'Settle Up'};
+const APP=!!window.SplotApp,dark=matchMedia('(prefers-color-scheme:dark)'),theme=()=>S.settings.theme==='system'?(dark.matches?'dark':'light'):S.settings.theme;
+function render(){const[page,id]=location.hash.slice(1).split('/');const p=V[page]?page:'dashboard';if(route.page!==p)route={page:p};route.id=id;document.documentElement.dataset.theme=theme();document.documentElement.dataset.accent=S.settings.accent||'emerald';
+ $('nav').innerHTML=`<div class="brand"><span>SplotMate</span></div>`+Object.keys(ICON).map(k=>`<a href="#${k}" class="${k===p?'on':''}" aria-label="${LABEL[k]||k}"><svg class="i" viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg><span>${LABEL[k]||k[0].toUpperCase()+k.slice(1)}</span></a>`).join('')+btn('mini','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Collapse</span>');
+ $('main').innerHTML=V[p]()}
+
+/* modals and forms */
+function open(html){const m=$('#m');m.innerHTML=html+`<p style="margin-top:10px">${btn('close','Cancel')}</p>`;m.open||m.showModal()}
+const form=(title,type,id,body,label)=>open(`<h2>${title}</h2><form data-form="${type}" data-id="${id}">${body}<p class="neg" role="alert"></p><button class="p">${label}</button></form>`);
+let pending;function confirmBox(title,text,label,fn){pending=fn;open(`<h2>${title}</h2><p>${esc(text)}</p><br>${btn('yes',label,'','p')}`)}
+function parts(f){const e=S.expenses.find(x=>x.id===f.dataset.id),g=group(f.g.value),m=f.method.value;
+ f.by.innerHTML=opts(people(g.members),g.members.includes(f.by.value)?f.by.value:e?.by);
+ f.querySelector('#parts').innerHTML=g.members.map(i=>`<div class="part"><label style="margin:0;display:flex;gap:8px"><input type="checkbox" name="who" value="${i}" style="width:auto;margin:0" ${!e||e.g!==g.id||i in e.shares?'checked':''}> ${esc(name(i))}</label>${m==='equal'?'<span></span>':`<input type="number" min="0" step="0.01" name="v_${i}" aria-label="Share for ${esc(name(i))}" value="${e&&e.method===m?esc(e.raw[i]??''):''}">`}</div>`).join('')}
+const A={
+close:()=>$('#m').close(),theme(){S.settings.theme=theme()==='dark'?'light':'dark';save();render();toast(S.settings.theme==='dark'?'Dark theme on':'Light theme on')},
+paste:()=>form('Paste backup','paste','','<label>Backup JSON<textarea name="json" rows="8"></textarea></label>','Check backup'),
+editPay(id){const s=S.settlements.find(x=>x.id===id);form('Edit payment','editpay',id,field('Amount','a',s.a/100,'number','required')+field('Date','date',s.date,'date','required')+select('Method','method',PAY,s.method)+field('Note','note',s.note),'Save payment')},yes:()=>{const f=pending;pending=null;f&&f()},mini:()=>document.body.classList.toggle('mini'),print:()=>print(),
+expense(id){const[x,gid]=id.split('|'),e=S.expenses.find(v=>v.id===x);if(!S.groups.length)return toast('Create a group first.');
+ form(e?'Edit expense':'Add expense','expense',e?.id||'',field('Title','t',e?.t,'text','required')+field('Amount','a',e?e.a/100:'','number','required')+select('Category','cat',CATS,e?.cat)+select('Group','g',S.groups.map(g=>[g.id,g.name]),e?.g||gid)+select('Paid by','by',[],'')+field('Date','date',e?.date||iso(),'date','required')+field('Description','note',e?.note)+select('Split method','method',Object.entries(METHODS),e?.method||S.settings.method)+'<p class="m">Participants (enter shares, percentages or amounts where shown)</p><div id="parts"></div>','Save expense');parts($('#m form'))},
+view(id){const e=S.expenses.find(x=>x.id===id);open(`<h2>${esc(e.t)}: ${money(e.a)}</h2><p class="m">${esc(`${name(e.by)} paid. ${gname(e.g)}, ${e.cat}, ${date(e.date)}, ${METHODS[e.method]} split. ${e.note}`)}</p>${Object.entries(e.shares).map(([p,a])=>row(esc(name(p)),money(a))).join('')}`)},
+delExpense(id){const e=S.expenses.find(x=>x.id===id);confirmBox('Delete expense?',`${e.t} will be removed and balances recalculated. Recorded payments stay.`,'Delete expense',()=>{S.expenses=S.expenses.filter(x=>x!==e);log('expense','Expense deleted: '+e.t,e.by,e.g,e.a);commit('Expense deleted')})},
+group(id){const g=group(id);form(g?'Edit group':'Create group','group',id,field('Group name','name',g?.name,'text','required')+select('Category','type',TYPES,g?.type)+field('Description','desc',g?.desc)+'<p class="m">Members (you are always included)</p>'+S.friends.map(f=>`<label><input type="checkbox" name="who" value="${f.id}" style="display:inline;width:auto" ${g?.members.includes(f.id)?'checked':''}> ${esc(f.name)}</label>`).join(''),'Save group')},
+delGroup(id){const g=group(id),e=S.expenses.filter(x=>x.g===id).length,p=S.settlements.filter(x=>x.g===id).length;confirmBox('Delete group?',`This permanently deletes ${g.name}, its ${e} expenses and its ${p} payments. Export a backup first if you need them.`,'Delete group and records',()=>{S.groups=S.groups.filter(x=>x!==g);S.expenses=S.expenses.filter(x=>x.g!==id);S.settlements=S.settlements.filter(x=>x.g!==id);log('group',`Group deleted: ${g.name}`,'u');location.hash='groups';commit('Group deleted')})},
+friend(id){const f=S.friends.find(x=>x.id===id)||{};form(id?'Edit friend':'Add friend','friend',id,field('Full name','name',f.name,'text','required')+field('Nickname','nick',f.nick)+field('Email','email',f.email,'email')+field('Phone','phone',f.phone,'tel')+field('Notes','notes',f.notes),'Save friend')},
+delFriend(id){if(S.groups.some(g=>g.members.includes(id))||S.expenses.some(e=>e.by===id||id in e.shares)||S.settlements.some(s=>s.from===id||s.to===id))return toast('This friend is in a group or has records, so they cannot be deleted.');confirmBox('Delete friend?',name(id)+' will be removed.','Delete friend',()=>{log('friend','Friend removed: '+name(id));S.friends=S.friends.filter(f=>f.id!==id);commit('Friend removed')})},
+person(id){const d=debts(),f=S.friends.find(x=>x.id===id);open(`<h2>${esc(f.name)}</h2><p class="m">${esc([f.nick,f.email,f.phone,f.notes].filter(Boolean).join(', '))}</p><p>Owes you ${money(sum(d.filter(x=>x.from===id&&x.to==='u')))}. You owe ${money(sum(d.filter(x=>x.to===id&&x.from==='u')))}.</p><h2>Shared expenses</h2>${list(S.expenses.filter(e=>id in e.shares||e.by===id).map(e=>row(esc(e.t),money(e.a),date(e.date))),'None yet.')}<h2>Payments</h2>${list(S.settlements.filter(s=>s.from===id||s.to===id).map(s=>row(esc(`${name(s.from)} paid ${name(s.to)}`),money(s.a),date(s.date))),'None yet.')}`)},
+settle(id){const d=debts();if(!d.length)return toast('There is nothing to settle.');const sel=d.find(x=>[x.g,x.from,x.to].join('|')===id)||d[0];
+ form('Record payment','pay','',select('Payer, receiver and group','debt',d.map(x=>[[x.g,x.from,x.to].join('|'),`${name(x.from)} pays ${name(x.to)} (${gname(x.g)}, ${money(x.a)})`]),[sel.g,sel.from,sel.to].join('|'))+field('Amount (lower it for a partial payment)','a',sel.a/100,'number','required')+field('Date','date',iso(),'date','required')+select('Method','method',PAY,'Cash')+field('Note','note'),'Review payment')},
+delPay(id){confirmBox('Undo payment?','The debt will be restored.','Undo payment',()=>{const s=S.settlements.find(x=>x.id===id);S.settlements=S.settlements.filter(x=>x!==s);log('settlement','Payment undone',s.from,s.g,s.a);commit('Payment undone')})},
+backup:()=>download('splotmate-backup.json',JSON.stringify(S,null,2),'application/json'),
+csv(){const q=v=>`"${String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;download('splotmate-expenses.csv',[['Date','Title','Group','Category','Paid by','Amount',S.settings.currency],...inRange().map(e=>[e.date,e.t,gname(e.g),e.cat,name(e.by),e.a/100,''])].map(r=>r.map(q).join(',')).join('\n'),'text/csv')},
+demo:()=>confirmBox('Reset demo data?','All current records will be replaced with sample data.','Reset',()=>{S=demo();commit('Demo data restored')}),
+clear:()=>confirmBox('Clear all data?','Every friend, group, expense and payment will be permanently erased. This cannot be undone.','Erase everything',()=>{const x=demo();S={...x,friends:[],groups:[],expenses:[],settlements:[],activity:[]};commit('All data cleared')})};
+function download(n,text,type){if(APP){SplotApp.postMessage(text);return toast('Copied. Paste it into a note or file to keep it.')}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=n;a.click();URL.revokeObjectURL(a.href)}
+const F={
+paste(f,v){let x;try{x=JSON.parse(v.json)}catch{}if(!x||!valid(x))throw'That is not a valid SplotMate backup.';confirmBox('Replace all data?','Your current records will be replaced by this backup.','Import backup',()=>{S=x;commit('Backup imported')})},
+editpay(f,v,id){const s=S.settlements.find(x=>x.id===id),a=minor(v.a),d=debts(),find=(p,q)=>d.find(x=>x.g===s.g&&x.from===p&&x.to===q)?.a||0,max=Math.max(0,find(s.from,s.to)-find(s.to,s.from)+s.a);if(!(a>0)||a>max)throw`Enter an amount above zero and up to ${money(max)}.`;Object.assign(s,{a,date:v.date,method:v.method,note:v.note});log('settlement','Payment edited',s.from,s.g,a);commit('Payment saved')},
+expense(f,v,id){const a=minor(v.a),who=[...f.querySelectorAll('[name=who]:checked')].map(x=>x.value),raw=Object.fromEntries(who.map(i=>[i,v['v_'+i]]));if(!v.t.trim())throw'Enter a title.';
+ const e={id:id||uid(),g:v.g,t:v.t.trim(),a,cat:v.cat,by:v.by,date:v.date,note:v.note,method:v.method,raw,shares:split(a,v.method,who,raw)};
+ const i=S.expenses.findIndex(x=>x.id===id);i<0?S.expenses.push(e):S.expenses[i]=e;log('expense',`Expense ${id?'edited':'created'}: ${e.t}`,e.by,e.g,a);commit('Expense saved')},
+group(f,v,id){const members=['u',...[...f.querySelectorAll('[name=who]:checked')].map(x=>x.value)],g=group(id);if(!v.name.trim())throw'Enter a group name.';
+ if(g){const gone=g.members.find(m=>!members.includes(m)&&(S.expenses.some(e=>e.g===id&&(e.by===m||m in e.shares))||S.settlements.some(s=>s.g===id&&(s.from===m||s.to===m))));if(gone)throw`${name(gone)} has records in this group and cannot be removed.`}
+ const data={name:v.name.trim(),type:v.type,desc:v.desc,members};if(g)Object.assign(g,data);else S.groups.push({id:uid(),...data});log('group',`Group ${g?'updated':'created'}: ${data.name}`,'u',g?.id);commit('Group saved')},
+friend(f,v,id){if(!v.name.trim())throw'Enter a name.';const data={name:v.name.trim(),nick:v.nick,email:v.email,phone:v.phone,notes:v.notes},x=S.friends.find(y=>y.id===id);if(x)Object.assign(x,data);else{const n={id:uid(),...data};S.friends.push(n);log('friend','Friend added: '+n.name,n.id)}commit('Friend saved')},
+pay(f,v){const[g,from,to]=v.debt.split('|'),d=debts().find(x=>x.g===g&&x.from===from&&x.to===to),a=minor(v.a);if(!d||!(a>0)||a>d.a)throw`Enter an amount above zero and up to ${money(d?.a||0)}.`;
+ confirmBox('Record this payment?',`${name(from)} pays ${name(to)} ${money(a)} by ${v.method}. ${money(d.a-a)} will remain.`,'Record payment',()=>{S.settlements.push({id:uid(),g,from,to,a,date:v.date,method:v.method,note:v.note});log('settlement',a===d.a?'Payment completed':'Partial payment recorded',from,g,a);commit('Payment recorded')})},
+settings(f,v){if(!v.name.trim())throw'Enter your name.';S.user={name:v.name.trim(),email:v.email};const{name:n,email,...rest}=v;Object.assign(S.settings,rest);commit('Settings saved')}};
+
+/* events */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b.dataset.id)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;try{F[f.dataset.form](f,Object.fromEntries(new FormData(f)),f.dataset.id||'')}catch(x){const o=f.querySelector('[role=alert]');typeof x==='string'&&o?o.textContent=x:toast(typeof x==='string'?x:'Something went wrong. Check the form.')}});
+document.addEventListener('input',e=>{const k=e.target.dataset.f;if(k!=='q')return;route.q=e.target.value;const at=e.target.selectionStart;render();const i=$('[data-f=q]');i.focus();i.setSelectionRange(at,at)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f&&t.dataset.f!=='q'){route[t.dataset.f]=t.value;render()}
+ else if(t.closest('[data-form=expense]')&&(t.name==='g'||t.name==='method'))parts(t.form);
+ else if(t.name==='debt')t.form.a.value=debts().find(x=>[x.g,x.from,x.to].join('|')===t.value).a/100;
+ else if(t.id==='imp'&&t.files[0])t.files[0].text().then(x=>{let s;try{s=JSON.parse(x)}catch{}if(!s||!valid(s))return toast('That file is not a valid SplotMate backup.');confirmBox('Replace all data?','Your current records will be replaced by this backup.','Import backup',()=>{S=s;commit('Backup imported')})})});
+addEventListener('hashchange',()=>{$('#m').close();render();scrollTo(0,0)});
+dark.addEventListener('change',()=>render());
+S=load();if(!blocked)save();render();
+})();
+</script></body></html>
